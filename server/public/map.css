@@ -1,0 +1,32 @@
+/* Map chrome shared by the embed page and the watcher page. */
+.leaflet-container { font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #e8eef5; }
+.hw-dark.leaflet-container { background: #0e1726; }
+.hw-dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.7); }
+.hw-dark .leaflet-control-attribution { background: rgba(14, 23, 38, 0.75); color: #9fb0c8; }
+.hw-dark .leaflet-control-attribution a { color: #c4d3ea; }
+.hw-dark .leaflet-bar a { background: #15223a; color: #e6eefb; border-color: #2a3a58; }
+.leaflet-bar { border: none !important; box-shadow: 0 1px 6px rgba(11, 27, 58, 0.25) !important; border-radius: 10px !important; overflow: hidden; }
+.leaflet-bar a { width: 34px !important; height: 34px !important; line-height: 34px !important; }
+
+.hw-tip { font-weight: 600; font-size: 12px; color: #0b1b3a; }
+.leaflet-tooltip { border: none; border-radius: 8px; padding: 4px 8px; box-shadow: 0 2px 8px rgba(11, 27, 58, 0.25); }
+.hw-dark .leaflet-tooltip { background: #15223a; color: #e6eefb; }
+.hw-dark .hw-tip { color: #e6eefb; }
+.hw-dark .leaflet-tooltip-top:before { border-top-color: #15223a; }
+
+.hw-pin-wrap, .hw-pos-wrap, .hw-mark-wrap { background: none; border: none; }
+.hw-pin { width: 14px; height: 14px; margin: 2px; border-radius: 50%; background: #fff; border: 4px solid var(--c, #0b1b3a); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); box-sizing: border-box; }
+.hw-pin-to { border-radius: 4px; }
+
+.hw-pos { position: relative; width: 40px; height: 40px; display: grid; place-items: center; }
+.hw-dot { position: relative; z-index: 2; width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); display: grid; place-items: center; box-sizing: border-box; }
+.hw-dot span { display: grid; place-items: center; }
+.hw-pulse { position: absolute; inset: 2px; border-radius: 50%; background: var(--c); opacity: 0.35; animation: hw-pulse 2.2s ease-out infinite; }
+.hw-stale .hw-pulse { animation: none; opacity: 0.15; }
+.hw-sos .hw-pulse { animation-duration: 1s; opacity: 0.5; }
+.hw-head { position: absolute; inset: 0; z-index: 1; }
+.hw-head::after { content: ""; position: absolute; left: 50%; top: -2px; width: 0; height: 0; margin-left: -6px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid var(--c); }
+@keyframes hw-pulse { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hw-pulse { animation: none; } }
+
+.hw-mark { width: 24px; height: 24px; margin: 1px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); box-sizing: border-box; cursor: pointer; }

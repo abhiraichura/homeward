@@ -1,0 +1,48 @@
+{
+  "name": "@homeward/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node scripts/copy-vendor.mjs && node scripts/build-client.mjs && tsx watch src/main.ts",
+    "build": "node scripts/copy-vendor.mjs && node scripts/build-client.mjs && tsup",
+    "start": "node dist/main.js",
+    "pretest": "node scripts/copy-vendor.mjs && node scripts/build-client.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p web-client --noEmit",
+    "demo": "tsx src/sim/demo.ts",
+    "admin": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@fastify/compress": "^9.2.2",
+    "@fastify/cors": "^11.3.1",
+    "@fastify/helmet": "^13.2.0",
+    "@fastify/rate-limit": "^11.2.1",
+    "@fastify/static": "^10.1.6",
+    "@fastify/websocket": "^11.3.4",
+    "@homeward/shared": "*",
+    "fastify": "^5.12.7",
+    "jose": "^6.2.13",
+    "leaflet": "^1.9.4",
+    "nodemailer": "^10.1.7",
+    "tz-lookup": "^6.1.25",
+    "web-push": "^3.6.7",
+    "ws": "^8.22.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.22",
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/web-push": "^3.6.4",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  }
+}

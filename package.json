@@ -1,0 +1,21 @@
+{
+  "name": "homeward",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Homeward: follow your family's journeys across flight, train, bus and car, on web, iOS and Android.",
+  "workspaces": ["packages/*", "server", "app"],
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev:server": "npm run dev -w @homeward/server",
+    "dev:app": "npm run web -w @homeward/app",
+    "build": "npm run build:web && npm run build:server",
+    "build:web": "npm run export:web -w @homeward/app",
+    "build:server": "npm run build -w @homeward/server",
+    "start": "npm run start -w @homeward/server",
+    "test": "npm run test -w @homeward/shared && npm run test -w @homeward/server",
+    "typecheck": "npm run typecheck -w @homeward/shared && npm run typecheck -w @homeward/server && npm run typecheck -w @homeward/app",
+    "demo": "npm run demo -w @homeward/server"
+  },
+  "overrides": { "react": "19.3.0", "react-dom": "19.3.0" },
+  "devDependencies": { "typescript": "~6.0.3" }
+}
